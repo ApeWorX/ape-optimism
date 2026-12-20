@@ -61,7 +61,15 @@ class Optimism(Ethereum):
         return cast("OptimismConfig", self.config_manager.get_config("optimism"))
 
     def create_transaction(self, **kwargs) -> TransactionAPI:
-        if kwargs.get("type") == SYSTEM_TRANSACTION:
+        tx_type = kwargs.get("type")
+        if tx_type is not None and not isinstance(tx_type, int):
+            try:
+                tx_type = self.conversion_manager.convert(tx_type, int)
+            except Exception:
+                pass
+
+        if tx_type == SYSTEM_TRANSACTION:
+            kwargs["type"] = SYSTEM_TRANSACTION
             return SystemTransaction.model_validate(kwargs)
 
         return super().create_transaction(**kwargs)
