@@ -45,7 +45,8 @@ def test_create_transaction_type_2(optimism, tx_kwargs):
     assert txn.type == TransactionType.DYNAMIC.value
 
 
-def test_create_transaction_type_126(optimism):
+@pytest.mark.parametrize("tx_type", [126, "0x7e", "126", b"\x7e", HexBytes("0x7e")])
+def test_create_transaction_type_126(optimism, tx_type):
     txn_hash = "0x417b3339801514042a4b3fa24658931438389996b29d0749cc7555a13a9ad89a"
     data = {
         "chainId": 0,
@@ -55,7 +56,7 @@ def test_create_transaction_type_126(optimism):
         "nonce": 11021459,
         "value": 0,
         "data": "0x",
-        "type": 126,
+        "type": tx_type,
         "accessList": [],
         "hash": HexBytes(txn_hash),
     }
